@@ -237,6 +237,6 @@ Managed to finish it all? Congratulations, adulations, and much applause is in o
 
 The even better news? There's still so much to learn out there! 
 
-Google Scripts is built off of Javascript, so learning the basics of that is a good place to start. [w3schools](https://www.w3schools.com/js/) is a good place to start, but there are many tutorials online. 
+Google Scripts is built off of Javascript, so learning the basics of that is a good place to start. [w3schools](https://www.w3schools.com/js/) has a beginner friendly tutorial, but there are many others online. 
 
 After you've learned about objects, I would recommend picking a project you're interested in and making it happen. Something like a trivia game, or a text-based RPG, are (relatively) simple and fun places to start.
