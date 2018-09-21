@@ -243,49 +243,49 @@ After you've learned about objects, I would recommend picking a project you're i
 
 
 
+## The Actual Code
 
+    function calculate() {
+      var year = 2018
+      var message = "This is pretty cool!"
 
-function calculate() {
-  var year = 2018
-  var message = "This is pretty cool!"
-
-  var opportunities = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Opportunities")  
-  var results = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Results")
+      var opportunities = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Opportunities")  
+      var results = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Results")
   
-  while (year <= 2019) {
+      while (year <= 2019) {
     
-    var currentFunding = 0
-    var progressFunding = 0
-    var hours = 0
-    var row = 2
+        var currentFunding = 0
+        var progressFunding = 0
+        var hours = 0
+        var row = 2
     
-    while (row <= 9) {
-      if (opportunities.getRange(row,4).getValue() == year && opportunities.getRange(row,3).getValue() == "Funded") {
+        while (row <= 9) {
+          if (opportunities.getRange(row,4).getValue() == year && opportunities.getRange(row,3).getValue() == "Funded") {
        
-        currentFunding = currentFunding + opportunities.getRange(row,2).getValue()
+            currentFunding = currentFunding + opportunities.getRange(row,2).getValue()
         
-      } else if (opportunities.getRange(row,4).getValue() == year && opportunities.getRange(row,3).getValue() == "In Progress") {
-        progressFunding += opportunities.getRange(row,2).getValue()
-        hours += opportunities.getRange(row,5).getValue()
+          } else if (opportunities.getRange(row,4).getValue() == year && opportunities.getRange(row,3).getValue() == "In Progress") {
+            progressFunding += opportunities.getRange(row,2).getValue()
+            hours += opportunities.getRange(row,5).getValue()
+          }
+      
+         row = row + 1 
+        }
+    
+        results.getRange(3,year - 2016).setValue(currentFunding)
+    
+        results.getRange(4,year - 2016).setValue(results.getRange(2,year - 2016).getValue() - currentFunding)
+    
+        if (progressFunding + currentFunding < results.getRange(2,year - 2016).getValue()) {
+          results.getRange(5,year - 2016).setValue("Impossible to meet goal")
+        } else {
+          results.getRange(5,year - 2016).setValue(hours)
+        }
+      
+    
+        var goal = results.getRange(2,year - 2016).getValue()
+        Browser.msgBox(year + " goal: " + goal)
+        year = year + 1
       }
-      
-     row = row + 1 
-    }
-    
-    results.getRange(3,year - 2016).setValue(currentFunding)
-    
-    results.getRange(4,year - 2016).setValue(results.getRange(2,year - 2016).getValue() - currentFunding)
-    
-    if (progressFunding + currentFunding < results.getRange(2,year - 2016).getValue()) {
-      results.getRange(5,year - 2016).setValue("Impossible to meet goal")
-    } else {
-      results.getRange(5,year - 2016).setValue(hours)
-    }
-      
-    
-    var goal = results.getRange(2,year - 2016).getValue()
-    Browser.msgBox(year + " goal: " + goal)
-    year = year + 1
-  }
   
-}
+    }
