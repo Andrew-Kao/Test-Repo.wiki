@@ -227,7 +227,7 @@ Some requirements:
 * Funding Gap = Target Funding - Current Funding
 * Hours to Meet Goal should be a number when it is possible to meet the goal, and the text "Impossible to meet goal" when it is not.
 
-Try working in pairs to finish up the project, and feel free to ask for help. If you really, really, really get stuck, remember that you can always scroll up and check against my code (no, I won't link it for you. Yes, I'm going to make you scroll up in shame).
+Try working in pairs to finish up the project, and feel free to ask for help.
 
 
 
@@ -240,3 +240,52 @@ The even better news? There's still so much to learn out there!
 Google Scripts is built off of Javascript, so learning the basics of that is a good place to start. [w3schools](https://www.w3schools.com/js/) has a beginner friendly tutorial, but there are many others online. 
 
 After you've learned about objects, I would recommend picking a project you're interested in and making it happen. Something like a trivia game, or a text-based RPG, are (relatively) simple and fun places to start.
+
+
+
+
+
+function calculate() {
+  var year = 2018
+  var message = "This is pretty cool!"
+
+  var opportunities = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Opportunities")  
+  var results = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Results")
+  
+  while (year <= 2019) {
+    
+    var currentFunding = 0
+    var progressFunding = 0
+    var hours = 0
+    var row = 2
+    
+    while (row <= 9) {
+      if (opportunities.getRange(row,4).getValue() == year && opportunities.getRange(row,3).getValue() == "Funded") {
+       
+        currentFunding = currentFunding + opportunities.getRange(row,2).getValue()
+        
+      } else if (opportunities.getRange(row,4).getValue() == year && opportunities.getRange(row,3).getValue() == "In Progress") {
+        progressFunding += opportunities.getRange(row,2).getValue()
+        hours += opportunities.getRange(row,5).getValue()
+      }
+      
+     row = row + 1 
+    }
+    
+    results.getRange(3,year - 2016).setValue(currentFunding)
+    
+    results.getRange(4,year - 2016).setValue(results.getRange(2,year - 2016).getValue() - currentFunding)
+    
+    if (progressFunding + currentFunding < results.getRange(2,year - 2016).getValue()) {
+      results.getRange(5,year - 2016).setValue("Impossible to meet goal")
+    } else {
+      results.getRange(5,year - 2016).setValue(hours)
+    }
+      
+    
+    var goal = results.getRange(2,year - 2016).getValue()
+    Browser.msgBox(year + " goal: " + goal)
+    year = year + 1
+  }
+  
+}
