@@ -39,8 +39,8 @@ You might be slightly underwhelmed. Nothing really happened! However, if you loo
 
 What if we actually want to see the data, like in a table? There are two ways to do this:
 1. Press Data Browser in the menubar at the top of the screen
-2. Type `br`
-
+2. Type `br` (short for browse)
+ 
 Both will pull up a new window containing the data itself. You can even directly edit the data here if you wish to, but we'll soon see much more powerful ways to do that than manual cell by cell edits.
 
 It's often good practice to take a look at your data to get a sense of it before doing any analytical work. (Moreover, you'll want to run through descriptive statistics too, which is what we'll be covering in the next section)
@@ -60,3 +60,7 @@ The Do File Editor
 ## Regressions
 
 ## Visualizations
+
+## Final Thoughts
+
+Stata's great documentation extends to an extremely user friendly tutorial as well, which you can find here [Stata's Guide](https://www.stata.com/manuals13/gsw1.pdf). It covers a lot of the basics here, and then goes further in the other manuals. They're well written and accessible to people with no programming experience.
