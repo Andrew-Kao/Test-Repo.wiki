@@ -63,4 +63,4 @@ The Do File Editor
 
 ## Final Thoughts
 
-Stata's great documentation extends to an extremely user friendly tutorial as well, which you can find here [Stata's Guide](https://www.stata.com/manuals13/gsw1.pdf). It covers a lot of the basics here, and then goes further in the other manuals. They're well written and accessible to people with no programming experience.
+Stata's great documentation extends to an extremely user friendly tutorial as well, which you can find [here](https://www.stata.com/manuals13/gsw1.pdf). It covers a lot of the basics here, and then goes further in the other manuals. They're well written and accessible to people with no programming experience.
