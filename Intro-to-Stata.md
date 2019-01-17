@@ -90,6 +90,11 @@ When you have time, also check out these related commands:
 
 ## Manipulating & Cleaning Data
 
+- gen/replace  (label)
+- keep, drop
+- missing
+- egen
+- _n and _N and [_n - 1]
 
 You can also compare two variables against each other
 - twoway tab  (after gen _n or something like that)
@@ -101,3 +106,9 @@ You can also compare two variables against each other
 ## Final Thoughts
 
 Stata's great documentation extends to an extremely user friendly tutorial as well, which you can find [here](https://www.stata.com/manuals13/gsw1.pdf). It covers a lot of the basics here, and then goes further in the other manuals. They're well written and accessible to people with no programming experience.
+
+Some suggested further topics to explore:
+- local and global variables (and tempfiles): these give you much more power. You can start using loops, and generally write much more dynamic code once you understand these
+- append and merge
+- collapse and reshape
+- program
