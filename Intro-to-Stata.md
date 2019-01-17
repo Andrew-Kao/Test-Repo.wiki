@@ -51,11 +51,48 @@ It's often good practice to take a look at your data to get a sense of it before
 
 The Do File Editor
 
+So far, all we've done is use the command line. Normally, we want to execute many commands in sequence, and it would be tedious (and error prone!) to replicate this process by hand. Stata lets us create .do files which is just a sequence of commands that can be executed multiple times and easily edited.
 
+To access the do file editor, just press the button labelled "Do-file Editor" on the menubar. For now, type in the line of code that will let us use the census data (remember to clear!) and try running it by pressing the `Do` button at the top right.
 
 ## Descriptive Statistics
 
+The first step of any analysis process will involve understanding what your data actually is. To do that, you'll need some descriptives... for instance, what if wanted to know more about my pop variable? What's the largest number, or the average, or standard deviation?
+
+The command `summary` is great for this purpose. Try adding `su pop` (su is short for summary) to your do file and running it again. What does the output show?
+
+You can also get more detail like so: `su pop, d`
+
+Note that summary only works on numeric variables.
+
+Sometimes, you want to know all the values that a variable can take on, or how frequently some values appear compared to others. The `tabulate` function is great for this.
+
+Try adding in the line `tab region` to your do file and see the output.
+
+***
+
+Sometimes, you don't want to view the entire dataset. Let's say we only wanted to know the distribution of large states by region, where large here means a population of over 1,000,000.
+
+In that case, we can write `tab region if pop > 1000000`. You can add additional conditions, separating them using `&` (for and), and `|` (for or)
+
+Other times, you'll want to see data for different segments at the same time. For instance, what if we wanted a summary of population by region? Here's where we use the `by` option. Oftentimes, you'll want to use `sort` in conjunction with `by`, or `bysort` (this is an idiosyncrasy of Stata. Just do it, or you'll see that Stata gets mad at you).
+
+Try the line `bys region: su pop`  (bys is short for bysort)
+
+***
+
+That covers the bulk of basic data descriptives! With these tools, you can play around and figure out what your data is like in many scenarios. You might also want a snazzy visualization so that you (and others) can understand your data better, and we'll get to that later.
+
+When you have time, also check out these related commands:
+- describe
+- codebook
+- inspect
+
 ## Manipulating & Cleaning Data
+
+
+You can also compare two variables against each other
+- twoway tab  (after gen _n or something like that)
 
 ## Regressions
 
