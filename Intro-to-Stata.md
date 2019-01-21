@@ -90,7 +90,24 @@ When you have time, also check out these related commands:
 
 ## Manipulating & Cleaning Data
 
-- gen/replace  (label)
+Oftentimes, you won't have all of the variables that you would want from the original dataset, and you will have to manipulate your current data in order to get it into a form that would be suitable for your final analysis.
+
+What if, for instance, you wanted to know the death rate per year? We can construct this variable using the `generate` command like so:
+
+`gen deathRate = death/pop`
+
+With generate, you can use most basic mathematical commands as expected. Others, such as as floor/ceiling function, or remainders, or logs, etc. can be used to (use the `help` function to find out the exact command name/specification if you're ever in doubt).
+
+The `deathRate` variable that we have right now isn't terribly informative, since it's not like a typical person will have a .5% chance of dying. If we make the assumption that only people over the age of 65 die (which is strong, but properly not super far from the truth numerically), then we might want to overwrite our prior `deathRate` variable like so:
+
+`replace deathRate = death/pop65p`
+
+This is all good, but what if you come back to your dataset in the future? You might forget this new definition of `deathRate` and assume it's the old one! This is why it's important to document the changes that you make. One easy way to do this is to use the `label` command, like so:
+
+`label var deathRate "Death rate for those over 65"`
+
+If you go back to the main command line screen, you'll see the label appears on the right for your ease of use.
+
 - keep, drop
 - missing
 - egen
