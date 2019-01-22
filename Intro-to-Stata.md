@@ -108,24 +108,129 @@ This is all good, but what if you come back to your dataset in the future? You m
 
 If you go back to the main command line screen, you'll see the label appears on the right for your ease of use.
 
-- keep, drop
-- missing
-- egen
-- _n and _N and [_n - 1]
+***
 
-You can also compare two variables against each other
-- twoway tab  (after gen _n or something like that)
+Sometimes, you only want a subset of your data. `keep` and `drop` are your friends here, and you can select on either observations or variables. Two quick examples:
+
+`drop state2` which drops the variable `state2`
+
+`keep if pop > 1000000` which keeps all observations that have a population over one million
+
+Using `if` tells Stata that you want to keep/drop observations. Generally, only do use these commands if you really don't need the data anymore. If you just need a subset of the data for summary statistics or regressions, you can always use modify those commands with the appropriate `if` statement and keep your entire dataset.
+
+***
+
+Is it possible to directly modify, say, just the 1st observation, or last? Let's say you want to identify the state with the largest population, and the smallest. Here's one way to do it:
+
+`sort pop`
+
+`gen smallestState = 1 if _n == 1`   where `_n` is the observation number
+
+`gen largestState = 1 if _n == _N`   where `_N` is the total number of observations
+
+If you go look at your data, you'll see that there all of the other states have `.` associated with them. This is termed `missing` in Stata-speak; it's useful to remember that it's associated with a numerical value of infinity. Oftentimes, you might want to constrain your analysis to non-missing observations, or to fill in non-missing values like so:
+
+`replace smallestState = 0 if missing(smallestState)` which creates a dummy (or binary or indicator) variable for the smallest state.
+
+You can also work with relative positions in Stata. So lets say you wanted to know the difference in population size for each state. You could add the variable like so:
+
+`gen popIncrease = pop[_n+1] - pop` where `[_n+1]` tells Stata to use the value of population from the next row down.
+
+***
+
+There's a different way to get the maximum population, and similar summary variables. This is the `egen` function, which generates the same value for all observations in the group (the group is all observations by default, but you can combine it with the `bysort` we saw earlier):
+
+`egen meanPop = mean(pop)`    notice how `egen` fills in the value for all observations 
+
+`gen largeState = pop > meanPop`   this is an elegant way to create a dummy variable. If you define a variable in terms of a boolean expression, true evaluates to 1 and false evaluates to 0.
+
+You can also use `help egen` in the command line to display all the different kinds of things you can do with `egen`
+
+***
+
+When you're done manipulating your dataset, you often want to save the outcome. To do that is simple:
+
+`save "filePath/fileName", replace`  where `replace` tells Stata to overwrite any existing file with the same name, so that you can run the code twice if necessary. The filepath is also optional if you want to save to working directory.
+
 
 ## Regressions
 
+Now we're ready to run an actual regression! Note that running a regression doesn't mean that you've uncovered a causal relationship, it is merely the _best linear prediction_ of the relationship between the data. The underlying command is super simple. What if we wanted to know the relationship between state size and the death rate? Just add this command in:
+
+`reg deathRate pop`
+
+If you look at the results, you'll see a nice regression table. There doesn't seem to be much of a relationship here (small coefficient, high p-value, small r-squared)... but maybe if we try a different specification, using the large state variable we created?
+
+`reg deathRate largeState`
+
+Still not much. But, if we looked at age vs. state size, we get something interesting:
+
+`reg medage largeState`
+
+It looks like people in larger states are (statistically) significantly older! Maybe this is a result of the urban/rural divide. How could we test this? 
+
+***
+
+We can throw in an additional control for urban population:
+
+`reg medage largeState popurban`
+
+But the above command was bad economics, because `popurban` is directly affected by state size as well, and so will take explanatory power away from that variable. What we want is something more like the percent of population that is urban, which will let us run the proper regression:
+
+`gen urbanRate = popurban/pop`
+
+`reg medage largeState urbanRate`
+
+Notice how the coefficient/significance on our independent variable of interest, `largeState`, shifts with the better control. We get better results with better econometrics. From this, we can conclude that the reason why larger states tend to have older populations isn't due to how urban its populations are. 
+
+***
+
+You can probably think of more interesting questions that can be answered with this simple dataset, but we'll leave off with the regressions for now. You can always type `help reg` to see all the options available, of which we only touched on a small number of; that's not even mentioning all the other different kinds of estimators available.
+
+
 ## Visualizations
+
+Oftentimes, you need to visualize your data to get a good sense of its structure, or to properly interpret results. Here are a few tools to get you started.
+
+The twoway tabulation is a great place to start to see how your data breaks down along two variables. Try
+
+`tab largeState region`
+
+***
+
+Histograms are also a nice way to represent discrete/categorical/factor variables. Maybe we want to see how many states there are in each region:
+
+`hist region`
+
+One thing to notice is how we don't get the region names, but rather their factor labels. There are a ton of rich options for displaying that we won't get into here, but `help hist` will give you a sense of all the possibilities.
+
+***
+
+Sometimes, you also want to graph things. Start with `help graph` this time, to see all the different kinds of graphs that you can draw. See if you can figure out what this will do before you run the command:
+
+`twoway connected marriage pop || connected divorce pop`
+
+The above graph looks ugly; it's too clustered near low populations. We can use the log of populations instead!
+
+`gen lpop = log(pop)`
+
+`twoway connected marriage lpop || connected divorce lpop`
+
+That looks much neater and gives a better understanding of the relationship. You can use the `save` command to store these graphs as well.
+
+***
+
+Honestly, the visualization options for Stata are kind of limited compared to things like R, but you can still get the vast majority of what you want from it. If you poke around, you'll see that basically every part of any visualization is customizable in Stata.
+
 
 ## Final Thoughts
 
 Stata's great documentation extends to an extremely user friendly tutorial as well, which you can find [here](https://www.stata.com/manuals13/gsw1.pdf). It covers a lot of the basics here, and then goes further in the other manuals. They're well written and accessible to people with no programming experience.
 
 Some suggested further topics to explore:
+- comments (do this to document your code! Future you, and anyone else who touches the code, will thank you tenfold)
 - local and global variables (and tempfiles): these give you much more power. You can start using loops, and generally write much more dynamic code once you understand these
 - append and merge
 - collapse and reshape
 - program
+- installing packages (look into `estout` if you want to automatically export publication quality regression tables!)
