@@ -1,6 +1,6 @@
 **Welcome!**
 
-_Written for the Oeconomica 2019-2020 Cohort_
+_Written for the Oeconomica 2019-2020 Cohort. Credit to [UCLA IDRE]( https://stats.idre.ucla.edu/r/seminars/introduction-to-regression-in-r/) for the dataset._
 
 Things you be comfortable with:
 * R basics (you know how to call functions, subset data, etc.)
@@ -13,10 +13,14 @@ If you came to the prior two Oeconomica training sessions, you should be set.
 * Some quick visual intuition.
 * Ordinary Least Squares (OLS) and 'linear' regression
 
+Why regression? Data -> Model to Predict/Estimate -> Real World Decision
+* Prediction: How much will Dean Boyer have to pay when he buys the lake?
+* Causality: Does a UChicago degree increase your future salary?
+
 Model:
 _y = b0 + x1*b1 + e_
 
-
+We don't know the model in reality. We would like to know it, though, so we'll try to to come up with our best guess of it using the data available.
 
 ## Data
 
@@ -27,7 +31,37 @@ Option 1:
 
 Option 2: Visit the link and download the dataset. Then:
 
-`setwd('~/Downloads') 
+`setwd('~/Downloads')` 
 
-data <- read.csv('elemapi2v2.csv')`
+`data <- read.csv('elemapi2v2.csv')`
+
+
+### Understanding/Visualizing the Data
+
+Always your first step.
+
+`summary(data)`
+
+* snum          school number
+* dnum          district number 
+* api00         api 2000, Academic performance index in 2000
+* api99         api 1999, Academic performance index in 1999
+* growth        growth from 1999 to 2000
+* meals         percentage of students who gets free meals
+* ell           english language learners
+* yr_rnd        year round school
+* mobility      percentage 1st year in school
+* acs_k3        avg class size k-3
+* acs_46        avg class size 4-6
+* not_hsg       parent not hsg
+* hsg           parent hsg
+* some_col      parent some college
+* col_grad      parent college grad
+* grad_sch      parent grad school
+* avg_ed        avg parent ed
+* full          percentage teachers with full credential
+* emer          percentage of teachers with emergency credential
+* enroll        number of students
+* mealcat       Percentage free meals in 3 categories
+
 
