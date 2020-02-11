@@ -24,7 +24,10 @@ First, lets get our dataset:
 
 Option 1:
 `d <- read.csv("https://stats.idre.ucla.edu/wp-content/uploads/2019/02/elemapi2v2.csv")`
+
 Option 2: Visit the link and download the dataset. Then:
+
 `setwd('~/Downloads') 
+
 data <- read.csv('elemapi2v2.csv')`
 
