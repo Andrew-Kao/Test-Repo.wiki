@@ -187,6 +187,3 @@ Controlling for all `Z` such that `Z` affects both `Y` and `X`, reverse causalit
 * Regression Discontinuity: Dell, Querubin (2017) - bombs and supercomputers or Asher, Novosad (2018) - roads and populations, also spatial
 * Event study: Draca, Manchin, Witt (2011) - police and crime
 * Difference in Difference: Card (1990) - Mariel Boatlift and Wages
-
-
-* 
