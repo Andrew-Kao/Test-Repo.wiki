@@ -16,6 +16,15 @@ If you came to the prior two Oeconomica training sessions, you should be set.
 Model:
 _y = b0 + x1*b1 + e_
 
+
+
 ## Data
 
-d <- read.csv("https://stats.idre.ucla.edu/wp-content/uploads/2019/02/elemapi2v2.csv")
+First, lets get our dataset:
+
+Option 1:
+`d <- read.csv("https://stats.idre.ucla.edu/wp-content/uploads/2019/02/elemapi2v2.csv")`
+Option 2: Visit the link and download the dataset. Then:
+`setwd('~/Downloads') 
+data <- read.csv('elemapi2v2.csv')`
+
