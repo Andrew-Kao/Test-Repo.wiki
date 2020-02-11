@@ -73,11 +73,11 @@ Some histograms:
 
 `hist(data$api00)`
 
-`hist(data$enroll)`
+`hist(data$ell)`
 
 Some scatterplots:
 
-`plot(data$enroll,data$api00, pch = 20)`
+`plot(data$ell,data$api00, pch = 20)`
 
 Can you guess what the relationship is?
 
@@ -87,7 +87,7 @@ Also consider: boxplots, color for 3rd dimension etc.
 
 The standard call: `lm(y ~ x)`
 
-`m1 <- lm(api00 ~ enroll, data = data)`
+`m1 <- lm(api00 ~ ell, data = data)`
 
 To see output: `summary(m1)`
 
@@ -97,3 +97,64 @@ What is a residual? `error = y_actual - y_predicted`
 * What doesn't matter (for us right now): Residual Standard errors, F-stats. 
 * What never matters: R squared
 
+(Errors are normally distributed, mean 0, some constant sd)
+
+(Hypothesis testing)
+
+To see under the hood: `ls(m1)` and then `m1$THING`
+
+Confidence intervals: `confint(m1)`
+
+Now, redo your scatter plot and then run this line of code:
+
+`abline(m1, col = "blue")`
+
+### Regression Diagnostics
+
+We figure things out by looking at our measured error - the residual:
+
+`plot(data$ell,m1$residuals, pch = 20)`
+
+Errors should be random, and so should look random. In particular, look out for:
+* outliers
+* nonlinearities - any shape remaining?
+* heteroskedasticity - are errors more dispersed in some places than others?
+
+How do we fix this? Maybe later
+
+Try `m1 <- lm(api00 ~ enroll, data = data)` and then graph the relationship (x,y) and residuals (x,residual) on a scatterplot. Why might this regression be deceiving?
+
+### Variable Transformation
+
+**Handling missing data:**
+
+`small <- data %>%`
+
+`  filter(!is.na(acs_46) & !is.na(api00))`
+
+`plot(small$acs_46,small$api00, pch = 20)`
+
+`m3 <- lm(api00 ~ acs_46, data = small)`
+
+`summary(m3)`
+
+`abline(m3, col = 'blue')`
+
+`plot(small$acs_46,m3$residuals, pch = 20)`
+
+**Top Coding**:
+`small <- data %>%`
+
+`  filter(!is.na(acs_46) & !is.na(api00)) %>%`
+
+`  filter(small$acs_46 < 40)`
+
+
+
+## Multiple Linear Regression
+
+Oftentimes, we want to control for other effects:
+
+`m2 <- lm(api00 ~  ell + col_grad, data = data)`
+
+Interpretation: holding all else constant!
