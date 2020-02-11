@@ -5,7 +5,7 @@ _Written for the Oeconomica 2019-2020 Cohort. Credit to [UCLA IDRE]( https://sta
 Things you be comfortable with:
 * R basics (you know how to call functions, subset data, etc.)
 * dplyr/tidyverse basics 
-If you came to the prior two Oeconomica training sessions, you should be set.
+If you came to the prior two Oeconomica training sessions, you should be set. You do not need to have any prior knowledge of regressions.
 
 
 ## What is a Regression?
@@ -42,26 +42,48 @@ Always your first step.
 
 `summary(data)`
 
-* snum          school number
-* dnum          district number 
-* api00         api 2000, Academic performance index in 2000
-* api99         api 1999, Academic performance index in 1999
-* growth        growth from 1999 to 2000
-* meals         percentage of students who gets free meals
-* ell           english language learners
-* yr_rnd        year round school
-* mobility      percentage 1st year in school
-* acs_k3        avg class size k-3
-* acs_46        avg class size 4-6
-* not_hsg       parent not hsg
-* hsg           parent hsg
-* some_col      parent some college
-* col_grad      parent college grad
-* grad_sch      parent grad school
-* avg_ed        avg parent ed
-* full          percentage teachers with full credential
-* emer          percentage of teachers with emergency credential
-* enroll        number of students
-* mealcat       Percentage free meals in 3 categories
+But what does this mean?
+
+* snum:          school number
+* dnum:          district number 
+* api00:         api 2000, Academic performance index in 2000
+* api99:         api 1999, Academic performance index in 1999
+* growth:        growth from 1999 to 2000
+* meals:         percentage of students who gets free meals
+* ell:           english language learners
+* yr_rnd:        year round school
+* mobility:      percentage 1st year in school
+* acs_k3:        avg class size k-3
+* acs_46:        avg class size 4-6
+* not_hsg:       parent not hsg
+* hsg:           parent hsg
+* some_col:      parent some college
+* col_grad:      parent college grad
+* grad_sch:      parent grad school
+* avg_ed:        avg parent ed
+* full:          percentage teachers with full credential
+* emer:          percentage of teachers with emergency credential
+* enroll:        number of students
+* mealcat:       Percentage free meals in 3 categories
+
+
+Some histograms:
+
+`hist(data$api00)`
+
+`hist(data$enroll)`
+
+Some scatterplots:
+
+`plot(data$enroll,data$api00, pch = 20)`
+
+Can you guess what the relationship is?
+
+Also consider: boxplots, color for 3rd dimension etc.
+
+## Simple Linear Regression
+
+
+
 
 
