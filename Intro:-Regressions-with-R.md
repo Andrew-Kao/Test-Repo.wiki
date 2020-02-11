@@ -1,10 +1,11 @@
 **Welcome!**
 
-_Written for the Oeconomica 2019-2020 Cohort. Credit to [UCLA IDRE]( https://stats.idre.ucla.edu/r/seminars/introduction-to-regression-in-r/) for the dataset._
+_Written for the Oeconomica 2019-2020 Cohort. Credit to [UCLA IDRE]( https://stats.idre.ucla.edu/r/seminars/introduction-to-regression-in-r/) for the dataset and structure._
 
 Things you be comfortable with:
 * R basics (you know how to call functions, subset data, etc.)
 * dplyr/tidyverse basics 
+
 If you came to the prior two Oeconomica training sessions, you should be set. You do not need to have any prior knowledge of regressions.
 
 
@@ -66,6 +67,7 @@ But what does this mean?
 * enroll:        number of students
 * mealcat:       Percentage free meals in 3 categories
 
+You are encouraged to pick your own variables that you think might be linked for the rest of the analysis.
 
 Some histograms:
 
@@ -83,7 +85,15 @@ Also consider: boxplots, color for 3rd dimension etc.
 
 ## Simple Linear Regression
 
+The standard call: `lm(y ~ x)`
 
+`m1 <- lm(api00 ~ enroll, data = data)`
 
+To see output: `summary(m1)`
 
+What is a residual? `error = y_actual - y_predicted`
+
+* What matters: Coefficients, standard errors, p-values. 
+* What doesn't matter (for us right now): Residual Standard errors, F-stats. 
+* What never matters: R squared
 
