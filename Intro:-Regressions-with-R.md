@@ -149,6 +149,10 @@ Try `m1 <- lm(api00 ~ enroll, data = data)` and then graph the relationship (x,y
 
 `  filter(small$acs_46 < 40)`
 
+**Direct Transforms**:
+* log (interpretation)
+* percentages 
+* polynomial (interpretation)
 
 
 ## Multiple Linear Regression
@@ -158,3 +162,23 @@ Oftentimes, we want to control for other effects:
 `m2 <- lm(api00 ~  ell + col_grad, data = data)`
 
 Interpretation: holding all else constant!
+
+### Interactions:
+
+First, `m4 <- lm(api00 ~  ell + yr_rnd, data = data)`
+
+Notice anything different about `yr_rnd` as a variable (descriptives!)? Does our interpretation change?
+
+Now interact:
+
+`m4 <- lm(api00 ~  ell*yr_rnd, data = data)`
+
+How do we interpret this? Slopes vs. intercepts. When not binary? 
+
+## Causality
+
+* Experiments
+* Clever econometrics
+* Otherwise, you have a long, long road ahead of you
+
+Controlling for all `Z` such that `Z` affects both `Y` and `X`, reverse causality, and other sources of fun
