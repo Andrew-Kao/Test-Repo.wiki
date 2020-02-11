@@ -172,7 +172,7 @@ Notice anything different about `yr_rnd` as a variable (descriptives!)? Does our
 Now interact:
 
 `m4 <- lm(api00 ~  ell*yr_rnd, data = data)`
-
+ 
 How do we interpret this? Slopes vs. intercepts. When not binary? 
 
 ## Causality
@@ -182,3 +182,11 @@ How do we interpret this? Slopes vs. intercepts. When not binary?
 * Otherwise, you have a long, long road ahead of you
 
 Controlling for all `Z` such that `Z` affects both `Y` and `X`, reverse causality, and other sources of fun
+
+* Instrumental Variables:  Rainfall, or draft number etc.
+* Regression Discontinuity: Dell, Querubin (2017) - bombs and supercomputers or Asher, Novosad (2018) - roads and populations, also spatial
+* Event study: Draca, Manchin, Witt (2011) - police and crime
+* Difference in Difference: Card (1990) - Mariel Boatlift and Wages
+
+
+* 
